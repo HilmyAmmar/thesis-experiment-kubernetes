@@ -1,0 +1,24 @@
+
+kubeProxyReplacement: true
+routingMode: tunnel
+tunnelProtocol: vxlan
+tunnelPort: 4789
+bpf:
+  masquerade: true
+  ctTcpMax: 512000
+  ctAnyMax: 262144
+ipam:
+  mode: kubernetes
+
+hubble:
+  enabled: false
+bandwidthManager:
+  enabled: false
+l7Proxy: false
+envoy:
+  enabled: false
+
+operator:
+  replicas: 1
+image:
+  pullPolicy: IfNotPresent

@@ -1,0 +1,24 @@
+condition,metric,title,n_calico,calico_median,calico_min,calico_max,n_cilium,cilium_median,cilium_min,cilium_max,diff_pct,ranges_overlap,mw_p,verdict
+unlim,jain_index,Jain's Fairness Index (J),20,0.4367,0.3930,0.6580,20,0.4637,0.3059,0.5986,6.1847,yes,0.2648,equivalent
+unlim,rtt_mean_ms,"Mean TCP RTT, 4-tenant mean (ms)",20,2.7955,2.5840,3.2702,20,2.7639,2.5427,4.0896,-1.1320,yes,0.5291,equivalent
+unlim,retrans_total,Total TCP retransmissions,20,352.0000,0,1931,20,251.5000,0,2074,-28.5511,yes,0.8498,equivalent
+unlim,w1_cores_per_gbps,Sender W1 CPU per Gbit/s (cores),20,0.1288,0.1259,0.1374,20,0.1317,0.1284,0.1342,2.2244,yes,0.0181,tendency: Calico
+unlim,w2_cores_per_gbps,Receiver W2 CPU per Gbit/s (cores),20,0.1914,0.1771,0.1956,20,0.1937,0.1857,0.1969,1.2033,yes,0.0211,tendency: Calico
+unlim,w1_softirq_pct,Sender W1 softirq (%),20,23.6550,23.0045,25.0367,20,24.3044,23.4723,24.8735,2.7455,yes,0.0035,tendency: Calico
+unlim,w2_softirq_pct,Receiver W2 softirq (%),20,29.8677,27.4544,30.4980,20,30.4856,29.4015,31.0677,2.0689,yes,0.0002,tendency: Calico
+egress,jain_index,Jain's Fairness Index (J),20,1.0000,1.0000,1.0000,20,1.0000,1.0000,1.0000,-0.0000,yes,0.2315,equivalent
+egress,mean_abs_err_pct,Mean abs. L2 rate error vs 1.50 Gbps (%),20,0.0012,0.0005,0.0090,20,0.0016,0.0006,0.0105,31.6090,yes,0.3983,equivalent
+egress,rtt_mean_ms,"Mean TCP RTT, 4-tenant mean (ms)",20,3.3098,3.0478,3.4926,20,3.2423,3.1737,3.4383,-2.0390,yes,0.2110,equivalent
+egress,retrans_total,Total TCP retransmissions,20,0.0000,0,1598,20,0.0000,0,494,0.0000,yes,0.4592,equivalent
+egress,w1_cores_per_gbps,Sender W1 CPU per Gbit/s (cores),20,0.1293,0.1242,0.1338,20,0.1253,0.1208,0.1308,-3.1267,yes,0.0002,tendency: Cilium
+egress,w2_cores_per_gbps,Receiver W2 CPU per Gbit/s (cores),20,0.1458,0.1380,0.1569,20,0.1468,0.1353,0.1527,0.7337,yes,0.6017,equivalent
+egress,w1_softirq_pct,Sender W1 softirq (%),20,14.5952,14.0126,15.2962,20,14.2851,13.6640,14.7856,-2.1247,yes,0.0047,tendency: Cilium
+egress,w2_softirq_pct,Receiver W2 softirq (%),20,14.5954,13.8502,15.9508,20,14.7756,13.4964,15.5500,1.2348,yes,0.1653,equivalent
+ingress,jain_index,Jain's Fairness Index (J),20,1.0000,1.0000,1.0000,20,0.9264,0.8597,0.9606,-7.3569,no,0.0000,Calico
+ingress,mean_abs_err_pct,Mean abs. L2 rate error vs 1.50 Gbps (%),20,0.0016,0.0006,0.0031,20,20.6542,14.5084,31.6915,1255747.1954,no,0.0000,Calico
+ingress,rtt_mean_ms,"Mean TCP RTT, 4-tenant mean (ms)",20,34.6128,22.1789,38.6483,20,0.9093,0.6950,1.1421,-97.3730,no,0.0000,Cilium
+ingress,retrans_total,Total TCP retransmissions,20,804.0000,165,3316,20,607772.0000,494975,692880,75493.5323,no,0.0000,Calico
+ingress,w1_cores_per_gbps,Sender W1 CPU per Gbit/s (cores),20,0.1254,0.1153,0.1325,20,0.1606,0.1532,0.1704,28.0464,no,0.0000,Calico
+ingress,w2_cores_per_gbps,Receiver W2 CPU per Gbit/s (cores),20,0.2076,0.1989,0.2181,20,0.2369,0.2245,0.2448,14.0916,no,0.0000,Calico
+ingress,w1_softirq_pct,Sender W1 softirq (%),20,13.3007,12.5270,14.3874,20,23.1442,22.5224,24.3188,74.0080,no,0.0000,Calico
+ingress,w2_softirq_pct,Receiver W2 softirq (%),20,21.6983,20.8850,22.5359,20,28.8981,28.4338,30.0907,33.1810,no,0.0000,Calico

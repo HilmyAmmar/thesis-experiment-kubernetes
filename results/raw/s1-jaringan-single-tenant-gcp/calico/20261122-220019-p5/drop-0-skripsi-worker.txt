@@ -1,0 +1,351 @@
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             |       0 |      0 | N/A |
+|          | by failsafe                    |       0 |      0 | N/A |
+|          | by policy                      |       0 |      0 | N/A |
+| Dropped  | Maglev lookup found no         |       0 |      0 | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           |       0 |      0 | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              |       0 |      0 | N/A |
+|          | VXLAN encap when host IP       |       0 |      0 | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      |       0 |      0 | N/A |
+|          | failed decapsulation           |       0 |      0 | N/A |
+|          | failed encapsulation           |       0 |      0 | N/A |
+|          | failed to create conntrack     |       0 |      0 | N/A |
+|          | fragment of yet incomplete     |       0 |      0 | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   |       0 |      0 | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        |       0 |      0 | N/A |
+|          | incorrect checksum             |       0 |      0 | N/A |
+|          | malformed IP packets           |       0 |      0 | N/A |
+|          | packets hitting blackhole      |       0 |      0 | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     |       0 |      0 | N/A |
+|          | packets with unknown source    |       0 |      0 | N/A |
+|          | packets with unsupported IP    |       0 |      0 | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              |       0 |      0 | N/A |
+| Other    | packets hitting NAT source     |       0 |      0 | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          |       0 |      0 | N/A |
+|          | peer                           |       0 |      0 | N/A |
+|          | plain                          |       0 |      0 | N/A |
+| Total    | packets                        |       0 |  99759 | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped lo counters.
++----------+--------------------------------+----------+-----------+-----+
+| CATEGORY |              TYPE              | INGRESS  |  EGRESS   | XDP |
++----------+--------------------------------+----------+-----------+-----+
+| Accepted | by another program             |        0 |         0 | N/A |
+|          | by failsafe                    |       61 |      1192 | N/A |
+|          | by policy                      |        0 |         0 | N/A |
+| Dropped  | Maglev lookup found no         |        0 |         0 | N/A |
+|          | backends for service IP        |          |           |     |
+|          | NAT source collision           |        0 |         0 | N/A |
+|          | resolution failed              |          |           |     |
+|          | QoS control limit              |        0 |         0 | N/A |
+|          | VXLAN encap when host IP       |        0 |         0 | N/A |
+|          | unknown                        |          |           |     |
+|          | by policy                      |        0 |         0 | N/A |
+|          | failed decapsulation           |        0 |         0 | N/A |
+|          | failed encapsulation           |        0 |         0 | N/A |
+|          | failed to create conntrack     |        0 |         0 | N/A |
+|          | fragment of yet incomplete     |        0 |         0 | N/A |
+|          | packet                         |          |           |     |
+|          | fragment out of order within   |        0 |         0 | N/A |
+|          | host                           |          |           |     |
+|          | fragments not supported        |        0 |         0 | N/A |
+|          | incorrect checksum             |        0 |         0 | N/A |
+|          | malformed IP packets           |        0 |         0 | N/A |
+|          | packets hitting blackhole      |        0 |         0 | N/A |
+|          | route                          |          |           |     |
+|          | packets with unknown route     |        0 |         0 | N/A |
+|          | packets with unknown source    |        0 |         0 | N/A |
+|          | packets with unsupported IP    |        0 |         0 | N/A |
+|          | options                        |          |           |     |
+|          | too short packets              |        0 |         0 | N/A |
+| Other    | packets hitting NAT source     |        0 |         0 | N/A |
+|          | collision                      |          |           |     |
+| Redirect | neigh                          |        0 |         0 | N/A |
+|          | peer                           |        0 |         0 | N/A |
+|          | plain                          |        0 |         0 | N/A |
+| Total    | packets                        | 95241273 | 156931792 | N/A |
++----------+--------------------------------+----------+-----------+-----+
+dumped ens4 counters.
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             |       0 |      0 | N/A |
+|          | by failsafe                    |       0 |      0 | N/A |
+|          | by policy                      |       0 |      0 | N/A |
+| Dropped  | Maglev lookup found no         |       0 |      0 | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           |       0 |      0 | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              |       0 |      0 | N/A |
+|          | VXLAN encap when host IP       |       0 |      0 | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      |       0 |      0 | N/A |
+|          | failed decapsulation           |       0 |      0 | N/A |
+|          | failed encapsulation           |       0 |      0 | N/A |
+|          | failed to create conntrack     |       0 |      0 | N/A |
+|          | fragment of yet incomplete     |       0 |      0 | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   |       0 |      0 | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        |       0 |      0 | N/A |
+|          | incorrect checksum             |       0 |      0 | N/A |
+|          | malformed IP packets           |       0 |      0 | N/A |
+|          | packets hitting blackhole      |       0 |      0 | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     |       0 |      0 | N/A |
+|          | packets with unknown source    |       0 |      0 | N/A |
+|          | packets with unsupported IP    |       0 |      0 | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              |       0 |      0 | N/A |
+| Other    | packets hitting NAT source     |       0 |      0 | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          |       0 |      0 | N/A |
+|          | peer                           |       0 |      0 | N/A |
+|          | plain                          |       0 |      0 | N/A |
+| Total    | packets                        |      14 |      2 | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped cali7c18ba7a67e counters.
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             |       0 |      0 | N/A |
+|          | by failsafe                    |       0 |      0 | N/A |
+|          | by policy                      |       0 |      0 | N/A |
+| Dropped  | Maglev lookup found no         |       0 |      0 | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           |       0 |      0 | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              |       0 |      0 | N/A |
+|          | VXLAN encap when host IP       |       0 |      0 | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      |       0 |      0 | N/A |
+|          | failed decapsulation           |       0 |      0 | N/A |
+|          | failed encapsulation           |       0 |      0 | N/A |
+|          | failed to create conntrack     |       0 |      0 | N/A |
+|          | fragment of yet incomplete     |       0 |      0 | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   |       0 |      0 | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        |       0 |      0 | N/A |
+|          | incorrect checksum             |       0 |      0 | N/A |
+|          | malformed IP packets           |       0 |      0 | N/A |
+|          | packets hitting blackhole      |       0 |      0 | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     |       0 |      0 | N/A |
+|          | packets with unknown source    |       0 |      0 | N/A |
+|          | packets with unsupported IP    |       0 |      0 | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              |       0 |      0 | N/A |
+| Other    | packets hitting NAT source     |       0 |      0 | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          |       0 |      0 | N/A |
+|          | peer                           |       0 |      0 | N/A |
+|          | plain                          |       0 |      0 | N/A |
+| Total    | packets                        |      13 |     13 | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped bpfout.cali counters.
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             | N/A     | N/A    | N/A |
+|          | by failsafe                    | N/A     | N/A    | N/A |
+|          | by policy                      | N/A     | N/A    | N/A |
+| Dropped  | Maglev lookup found no         | N/A     | N/A    | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           | N/A     | N/A    | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              | N/A     | N/A    | N/A |
+|          | VXLAN encap when host IP       | N/A     | N/A    | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      | N/A     | N/A    | N/A |
+|          | failed decapsulation           | N/A     | N/A    | N/A |
+|          | failed encapsulation           | N/A     | N/A    | N/A |
+|          | failed to create conntrack     | N/A     | N/A    | N/A |
+|          | fragment of yet incomplete     | N/A     | N/A    | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   | N/A     | N/A    | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        | N/A     | N/A    | N/A |
+|          | incorrect checksum             | N/A     | N/A    | N/A |
+|          | malformed IP packets           | N/A     | N/A    | N/A |
+|          | packets hitting blackhole      | N/A     | N/A    | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     | N/A     | N/A    | N/A |
+|          | packets with unknown source    | N/A     | N/A    | N/A |
+|          | packets with unsupported IP    | N/A     | N/A    | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              | N/A     | N/A    | N/A |
+| Other    | packets hitting NAT source     | N/A     | N/A    | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          | N/A     | N/A    | N/A |
+|          | peer                           | N/A     | N/A    | N/A |
+|          | plain                          | N/A     | N/A    | N/A |
+| Total    | packets                        | N/A     | N/A    | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped bpfin.cali counters.
++----------+--------------------------------+----------+---------+-----+
+| CATEGORY |              TYPE              | INGRESS  | EGRESS  | XDP |
++----------+--------------------------------+----------+---------+-----+
+| Accepted | by another program             |        0 |       0 | N/A |
+|          | by failsafe                    |        0 |      14 | N/A |
+|          | by policy                      |        0 |       0 | N/A |
+| Dropped  | Maglev lookup found no         |        0 |       0 | N/A |
+|          | backends for service IP        |          |         |     |
+|          | NAT source collision           |        0 |       0 | N/A |
+|          | resolution failed              |          |         |     |
+|          | QoS control limit              |        0 |       0 | N/A |
+|          | VXLAN encap when host IP       |        0 |       0 | N/A |
+|          | unknown                        |          |         |     |
+|          | by policy                      |        0 |       0 | N/A |
+|          | failed decapsulation           |        0 |       0 | N/A |
+|          | failed encapsulation           |        0 |       0 | N/A |
+|          | failed to create conntrack     |        0 |       0 | N/A |
+|          | fragment of yet incomplete     |        0 |       0 | N/A |
+|          | packet                         |          |         |     |
+|          | fragment out of order within   |        0 |       0 | N/A |
+|          | host                           |          |         |     |
+|          | fragments not supported        |        0 |       0 | N/A |
+|          | incorrect checksum             |        0 |       0 | N/A |
+|          | malformed IP packets           |        0 |       0 | N/A |
+|          | packets hitting blackhole      |        0 |       0 | N/A |
+|          | route                          |          |         |     |
+|          | packets with unknown route     |        0 |       0 | N/A |
+|          | packets with unknown source    |        0 |       0 | N/A |
+|          | packets with unsupported IP    |        0 |       0 | N/A |
+|          | options                        |          |         |     |
+|          | too short packets              |        0 |       0 | N/A |
+| Other    | packets hitting NAT source     |        0 |       0 | N/A |
+|          | collision                      |          |         |     |
+| Redirect | neigh                          |        0 |       0 | N/A |
+|          | peer                           | 56866102 |       0 | N/A |
+|          | plain                          |        0 |       0 | N/A |
+| Total    | packets                        | 56866116 | 5079087 | N/A |
++----------+--------------------------------+----------+---------+-----+
+dumped vxlan.calico counters.
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             |       0 |      0 | N/A |
+|          | by failsafe                    |       0 |      0 | N/A |
+|          | by policy                      |       1 |      0 | N/A |
+| Dropped  | Maglev lookup found no         |       0 |      0 | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           |       0 |      0 | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              |       0 |      0 | N/A |
+|          | VXLAN encap when host IP       |       0 |      0 | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      |       0 |      0 | N/A |
+|          | failed decapsulation           |       0 |      0 | N/A |
+|          | failed encapsulation           |       0 |      0 | N/A |
+|          | failed to create conntrack     |       0 |      0 | N/A |
+|          | fragment of yet incomplete     |       0 |      0 | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   |       0 |      0 | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        |       0 |      0 | N/A |
+|          | incorrect checksum             |       0 |      0 | N/A |
+|          | malformed IP packets           |       0 |      0 | N/A |
+|          | packets hitting blackhole      |       0 |      0 | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     |       0 |      0 | N/A |
+|          | packets with unknown source    |       0 |      0 | N/A |
+|          | packets with unsupported IP    |       0 |      0 | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              |       0 |      0 | N/A |
+| Other    | packets hitting NAT source     |       0 |      0 | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          |       0 |      0 | N/A |
+|          | peer                           |       0 |      0 | N/A |
+|          | plain                          |       0 |      0 | N/A |
+| Total    | packets                        |   19253 |  17583 | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped cali2ff7765f6ae counters.
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             |       0 |      0 | N/A |
+|          | by failsafe                    |       0 |      0 | N/A |
+|          | by policy                      |       0 |      0 | N/A |
+| Dropped  | Maglev lookup found no         |       0 |      0 | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           |       0 |      0 | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              |       0 |      0 | N/A |
+|          | VXLAN encap when host IP       |       0 |      0 | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      |       0 |      0 | N/A |
+|          | failed decapsulation           |       0 |      0 | N/A |
+|          | failed encapsulation           |       0 |      0 | N/A |
+|          | failed to create conntrack     |       0 |      0 | N/A |
+|          | fragment of yet incomplete     |       0 |      0 | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   |       0 |      0 | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        |       0 |      0 | N/A |
+|          | incorrect checksum             |       0 |      0 | N/A |
+|          | malformed IP packets           |       0 |      0 | N/A |
+|          | packets hitting blackhole      |       0 |      0 | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     |       0 |      0 | N/A |
+|          | packets with unknown source    |       0 |      0 | N/A |
+|          | packets with unsupported IP    |       0 |      0 | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              |       0 |      0 | N/A |
+| Other    | packets hitting NAT source     |       0 |      0 | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          |       0 |      0 | N/A |
+|          | peer                           |       0 |      0 | N/A |
+|          | plain                          |       0 |      0 | N/A |
+| Total    | packets                        |      10 |      4 | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped caliebcc9a757da counters.
++----------+--------------------------------+---------+--------+-----+
+| CATEGORY |              TYPE              | INGRESS | EGRESS | XDP |
++----------+--------------------------------+---------+--------+-----+
+| Accepted | by another program             |       0 |      0 | N/A |
+|          | by failsafe                    |       0 |      0 | N/A |
+|          | by policy                      |       0 |      0 | N/A |
+| Dropped  | Maglev lookup found no         |       0 |      0 | N/A |
+|          | backends for service IP        |         |        |     |
+|          | NAT source collision           |       0 |      0 | N/A |
+|          | resolution failed              |         |        |     |
+|          | QoS control limit              |       0 |      0 | N/A |
+|          | VXLAN encap when host IP       |       0 |      0 | N/A |
+|          | unknown                        |         |        |     |
+|          | by policy                      |       0 |      0 | N/A |
+|          | failed decapsulation           |       0 |      0 | N/A |
+|          | failed encapsulation           |       0 |      0 | N/A |
+|          | failed to create conntrack     |       0 |      0 | N/A |
+|          | fragment of yet incomplete     |       0 |      0 | N/A |
+|          | packet                         |         |        |     |
+|          | fragment out of order within   |       0 |      0 | N/A |
+|          | host                           |         |        |     |
+|          | fragments not supported        |       0 |      0 | N/A |
+|          | incorrect checksum             |       0 |      0 | N/A |
+|          | malformed IP packets           |       0 |      0 | N/A |
+|          | packets hitting blackhole      |       0 |      0 | N/A |
+|          | route                          |         |        |     |
+|          | packets with unknown route     |       0 |      0 | N/A |
+|          | packets with unknown source    |       0 |      0 | N/A |
+|          | packets with unsupported IP    |       0 |      0 | N/A |
+|          | options                        |         |        |     |
+|          | too short packets              |       0 |      0 | N/A |
+| Other    | packets hitting NAT source     |       0 |      0 | N/A |
+|          | collision                      |         |        |     |
+| Redirect | neigh                          |       0 |      0 | N/A |
+|          | peer                           |       0 |      0 | N/A |
+|          | plain                          |       0 |      0 | N/A |
+| Total    | packets                        |     272 |    498 | N/A |
++----------+--------------------------------+---------+--------+-----+
+dumped cali83d8be83af0 counters.

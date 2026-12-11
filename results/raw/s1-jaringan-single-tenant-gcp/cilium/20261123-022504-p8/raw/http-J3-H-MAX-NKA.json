@@ -1,0 +1,369 @@
+{
+  "RunType": "HTTP",
+  "Labels": "10.96.191.200:8080/ , klien",
+  "StartTime": "2026-11-22T19:53:57.823905641Z",
+  "RequestedQPS": "max",
+  "RequestedDuration": "30s",
+  "ActualQPS": 9558.328696333878,
+  "ActualDuration": 30000433037,
+  "NumThreads": 4,
+  "Version": "1.76.0",
+  "DurationHistogram": {
+    "Count": 286754,
+    "Min": 0.000237253,
+    "Max": 0.004275435,
+    "Sum": 119.85114309099954,
+    "Avg": 0.00041795805146920196,
+    "StdDev": 0.00007429889456573789,
+    "Data": [
+      {
+        "Start": 0.000237253,
+        "End": 0.00030000000000000003,
+        "Percent": 1.141396458288289,
+        "Count": 3273
+      },
+      {
+        "Start": 0.00030000000000000003,
+        "End": 0.0004,
+        "Percent": 43.73748927652274,
+        "Count": 122146
+      },
+      {
+        "Start": 0.0004,
+        "End": 0.0005,
+        "Percent": 89.99351360399505,
+        "Count": 132641
+      },
+      {
+        "Start": 0.0005,
+        "End": 0.0006000000000000001,
+        "Percent": 98.36863653166128,
+        "Count": 24016
+      },
+      {
+        "Start": 0.0006000000000000001,
+        "End": 0.0007,
+        "Percent": 99.47515989314883,
+        "Count": 3173
+      },
+      {
+        "Start": 0.0007,
+        "End": 0.0008,
+        "Percent": 99.77437106369919,
+        "Count": 858
+      },
+      {
+        "Start": 0.0008,
+        "End": 0.0009000000000000001,
+        "Percent": 99.89119593798168,
+        "Count": 335
+      },
+      {
+        "Start": 0.0009000000000000001,
+        "End": 0.001,
+        "Percent": 99.94524923802284,
+        "Count": 155
+      },
+      {
+        "Start": 0.001,
+        "End": 0.0011,
+        "Percent": 99.96477817223125,
+        "Count": 56
+      },
+      {
+        "Start": 0.0011,
+        "End": 0.0012000000000000001,
+        "Percent": 99.97349644643144,
+        "Count": 25
+      },
+      {
+        "Start": 0.0012000000000000001,
+        "End": 0.0014,
+        "Percent": 99.98186598966362,
+        "Count": 24
+      },
+      {
+        "Start": 0.0014,
+        "End": 0.0016,
+        "Percent": 99.98744568515173,
+        "Count": 16
+      },
+      {
+        "Start": 0.0016,
+        "End": 0.0018000000000000002,
+        "Percent": 99.9905842638638,
+        "Count": 9
+      },
+      {
+        "Start": 0.0018000000000000002,
+        "End": 0.002,
+        "Percent": 99.99232791870384,
+        "Count": 5
+      },
+      {
+        "Start": 0.002,
+        "End": 0.0025,
+        "Percent": 99.99476903547989,
+        "Count": 7
+      },
+      {
+        "Start": 0.0025,
+        "End": 0.003,
+        "Percent": 99.99790761419196,
+        "Count": 9
+      },
+      {
+        "Start": 0.003,
+        "End": 0.0035,
+        "Percent": 99.99895380709597,
+        "Count": 3
+      },
+      {
+        "Start": 0.004,
+        "End": 0.004275435,
+        "Percent": 100,
+        "Count": 3
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.0004135388002201431
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.000500077448367755
+      },
+      {
+        "Percentile": 95,
+        "Value": 0.0005597780646235844
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.0006570583044437445
+      }
+    ]
+  },
+  "ErrorsDurationHistogram": {
+    "Count": 0,
+    "Min": 0,
+    "Max": 0,
+    "Sum": 0,
+    "Avg": 0,
+    "StdDev": 0,
+    "Data": null
+  },
+  "Exactly": 0,
+  "Jitter": false,
+  "Uniform": false,
+  "NoCatchUp": false,
+  "RunID": 0,
+  "AccessLoggerInfo": "",
+  "ID": "2026-11-22-195357_10_96_191_200_8080_klien",
+  "RetCodes": {
+    "200": 286754
+  },
+  "IPCountMap": {
+    "10.96.191.200:8080": 286758
+  },
+  "Insecure": false,
+  "MTLS": false,
+  "CACert": "",
+  "Cert": "",
+  "Key": "",
+  "UnixDomainSocket": "",
+  "URL": "http://10.96.191.200:8080/",
+  "NumConnections": 1,
+  "Compression": false,
+  "DisableFastClient": false,
+  "HTTP10": false,
+  "H2": false,
+  "DisableKeepAlive": true,
+  "AllowHalfClose": false,
+  "FollowRedirects": false,
+  "Resolve": "",
+  "HTTPReqTimeOut": 3000000000,
+  "UserCredentials": "",
+  "ContentType": "",
+  "Payload": "",
+  "MethodOverride": "",
+  "LogErrors": true,
+  "SequentialWarmup": false,
+  "ConnReuseRange": [
+    0,
+    0
+  ],
+  "NoResolveEachConn": false,
+  "Offset": 0,
+  "Resolution": 0.0001,
+  "Sizes": {
+    "Count": 286754,
+    "Min": 94,
+    "Max": 94,
+    "Sum": 26954876,
+    "Avg": 94,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 94,
+        "End": 94,
+        "Percent": 100,
+        "Count": 286754
+      }
+    ]
+  },
+  "HeaderSizes": {
+    "Count": 286754,
+    "Min": 94,
+    "Max": 94,
+    "Sum": 26954876,
+    "Avg": 94,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 94,
+        "End": 94,
+        "Percent": 100,
+        "Count": 286754
+      }
+    ]
+  },
+  "Sockets": [
+    71715,
+    71726,
+    71673,
+    71644
+  ],
+  "SocketCount": 286758,
+  "ConnectionStats": {
+    "Count": 286758,
+    "Min": 0.000071464,
+    "Max": 0.003826336,
+    "Sum": 45.309852903000056,
+    "Avg": 0.0001580072845500389,
+    "StdDev": 0.00004027651562618129,
+    "Data": [
+      {
+        "Start": 0.000071464,
+        "End": 0.0001,
+        "Percent": 1.5459028170094644,
+        "Count": 4433
+      },
+      {
+        "Start": 0.0001,
+        "End": 0.0002,
+        "Percent": 88.21898604398133,
+        "Count": 248542
+      },
+      {
+        "Start": 0.0002,
+        "End": 0.00030000000000000003,
+        "Percent": 99.57943631912623,
+        "Count": 32577
+      },
+      {
+        "Start": 0.00030000000000000003,
+        "End": 0.0004,
+        "Percent": 99.89573089504042,
+        "Count": 907
+      },
+      {
+        "Start": 0.0004,
+        "End": 0.0005,
+        "Percent": 99.95257324991805,
+        "Count": 163
+      },
+      {
+        "Start": 0.0005,
+        "End": 0.0006000000000000001,
+        "Percent": 99.97837898158029,
+        "Count": 74
+      },
+      {
+        "Start": 0.0006000000000000001,
+        "End": 0.0007,
+        "Percent": 99.98849203858306,
+        "Count": 29
+      },
+      {
+        "Start": 0.0007,
+        "End": 0.0008,
+        "Percent": 99.99511783455038,
+        "Count": 19
+      },
+      {
+        "Start": 0.0008,
+        "End": 0.0009000000000000001,
+        "Percent": 99.99581528675748,
+        "Count": 2
+      },
+      {
+        "Start": 0.001,
+        "End": 0.0011,
+        "Percent": 99.99616401286102,
+        "Count": 1
+      },
+      {
+        "Start": 0.0011,
+        "End": 0.0012000000000000001,
+        "Percent": 99.99651273896457,
+        "Count": 1
+      },
+      {
+        "Start": 0.0012000000000000001,
+        "End": 0.0014,
+        "Percent": 99.99721019117165,
+        "Count": 2
+      },
+      {
+        "Start": 0.0014,
+        "End": 0.0016,
+        "Percent": 99.9975589172752,
+        "Count": 1
+      },
+      {
+        "Start": 0.002,
+        "End": 0.0025,
+        "Percent": 99.99825636948228,
+        "Count": 2
+      },
+      {
+        "Start": 0.0025,
+        "End": 0.003,
+        "Percent": 99.99930254779291,
+        "Count": 3
+      },
+      {
+        "Start": 0.003,
+        "End": 0.0035,
+        "Percent": 99.99965127389646,
+        "Count": 1
+      },
+      {
+        "Start": 0.0035,
+        "End": 0.003826336,
+        "Percent": 100,
+        "Count": 1
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.00015590443466295434
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.00021567731835343959
+      },
+      {
+        "Percentile": 95,
+        "Value": 0.00025968965834791423
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.0002948995303434939
+      }
+    ]
+  },
+  "AbortOn": 0
+}

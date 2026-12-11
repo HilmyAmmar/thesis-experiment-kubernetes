@@ -1,0 +1,323 @@
+{
+  "RunType": "HTTP",
+  "Labels": "10.96.191.15:8080/ , client",
+  "StartTime": "2026-11-26T23:19:55.374562607Z",
+  "RequestedQPS": "1000",
+  "RequestedDuration": "30s",
+  "ActualQPS": 999.9663710976079,
+  "ActualDuration": 30001008901,
+  "NumThreads": 4,
+  "Version": "1.76.0",
+  "DurationHistogram": {
+    "Count": 30000,
+    "Min": 0.000042392,
+    "Max": 0.005502491,
+    "Sum": 7.037860145000013,
+    "Avg": 0.0002345953381666671,
+    "StdDev": 0.0001849811160558694,
+    "Data": [
+      {
+        "Start": 0.000042392,
+        "End": 0.0001,
+        "Percent": 7.753333333333333,
+        "Count": 2326
+      },
+      {
+        "Start": 0.0001,
+        "End": 0.0002,
+        "Percent": 28.883333333333333,
+        "Count": 6339
+      },
+      {
+        "Start": 0.0002,
+        "End": 0.00030000000000000003,
+        "Percent": 91.07,
+        "Count": 18656
+      },
+      {
+        "Start": 0.00030000000000000003,
+        "End": 0.0004,
+        "Percent": 95.58666666666667,
+        "Count": 1355
+      },
+      {
+        "Start": 0.0004,
+        "End": 0.0005,
+        "Percent": 97.92333333333333,
+        "Count": 701
+      },
+      {
+        "Start": 0.0005,
+        "End": 0.0006000000000000001,
+        "Percent": 98.58333333333333,
+        "Count": 198
+      },
+      {
+        "Start": 0.0006000000000000001,
+        "End": 0.0007,
+        "Percent": 98.96666666666667,
+        "Count": 115
+      },
+      {
+        "Start": 0.0007,
+        "End": 0.0008,
+        "Percent": 99.2,
+        "Count": 70
+      },
+      {
+        "Start": 0.0008,
+        "End": 0.0009000000000000001,
+        "Percent": 99.36666666666666,
+        "Count": 50
+      },
+      {
+        "Start": 0.0009000000000000001,
+        "End": 0.001,
+        "Percent": 99.45666666666666,
+        "Count": 27
+      },
+      {
+        "Start": 0.001,
+        "End": 0.0011,
+        "Percent": 99.55,
+        "Count": 28
+      },
+      {
+        "Start": 0.0011,
+        "End": 0.0012000000000000001,
+        "Percent": 99.59666666666666,
+        "Count": 14
+      },
+      {
+        "Start": 0.0012000000000000001,
+        "End": 0.0014,
+        "Percent": 99.67666666666666,
+        "Count": 24
+      },
+      {
+        "Start": 0.0014,
+        "End": 0.0016,
+        "Percent": 99.74,
+        "Count": 19
+      },
+      {
+        "Start": 0.0016,
+        "End": 0.0018000000000000002,
+        "Percent": 99.76333333333334,
+        "Count": 7
+      },
+      {
+        "Start": 0.0018000000000000002,
+        "End": 0.002,
+        "Percent": 99.79666666666667,
+        "Count": 10
+      },
+      {
+        "Start": 0.002,
+        "End": 0.0025,
+        "Percent": 99.89,
+        "Count": 28
+      },
+      {
+        "Start": 0.0025,
+        "End": 0.003,
+        "Percent": 99.91666666666667,
+        "Count": 8
+      },
+      {
+        "Start": 0.003,
+        "End": 0.0035,
+        "Percent": 99.92666666666666,
+        "Count": 3
+      },
+      {
+        "Start": 0.0035,
+        "End": 0.004,
+        "Percent": 99.94,
+        "Count": 4
+      },
+      {
+        "Start": 0.004,
+        "End": 0.0045000000000000005,
+        "Percent": 99.95333333333333,
+        "Count": 4
+      },
+      {
+        "Start": 0.0045000000000000005,
+        "End": 0.005,
+        "Percent": 99.97333333333333,
+        "Count": 6
+      },
+      {
+        "Start": 0.005,
+        "End": 0.005502491,
+        "Percent": 100,
+        "Count": 8
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 1,
+        "Value": 0.00004980051268817204
+      },
+      {
+        "Percentile": 50,
+        "Value": 0.0002339569039451115
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.0002982793739279589
+      },
+      {
+        "Percentile": 95,
+        "Value": 0.00038701107011070103
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.0007142857142857134
+      }
+    ]
+  },
+  "ErrorsDurationHistogram": {
+    "Count": 0,
+    "Min": 0,
+    "Max": 0,
+    "Sum": 0,
+    "Avg": 0,
+    "StdDev": 0,
+    "Data": null
+  },
+  "Exactly": 0,
+  "Jitter": false,
+  "Uniform": false,
+  "NoCatchUp": false,
+  "RunID": 0,
+  "AccessLoggerInfo": "",
+  "ID": "2026-11-26-231955_10_96_191_15_8080_client",
+  "RetCodes": {
+    "200": 30000
+  },
+  "IPCountMap": {
+    "10.96.191.15:8080": 4
+  },
+  "Insecure": false,
+  "MTLS": false,
+  "CACert": "",
+  "Cert": "",
+  "Key": "",
+  "UnixDomainSocket": "",
+  "URL": "http://10.96.191.15:8080/",
+  "NumConnections": 1,
+  "Compression": false,
+  "DisableFastClient": false,
+  "HTTP10": false,
+  "H2": false,
+  "DisableKeepAlive": false,
+  "AllowHalfClose": false,
+  "FollowRedirects": false,
+  "Resolve": "",
+  "HTTPReqTimeOut": 3000000000,
+  "UserCredentials": "",
+  "ContentType": "",
+  "Payload": "",
+  "MethodOverride": "",
+  "LogErrors": true,
+  "SequentialWarmup": false,
+  "ConnReuseRange": [
+    0,
+    0
+  ],
+  "NoResolveEachConn": false,
+  "Offset": 0,
+  "Resolution": 0.0001,
+  "Sizes": {
+    "Count": 30000,
+    "Min": 75,
+    "Max": 75,
+    "Sum": 2250000,
+    "Avg": 75,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 75,
+        "End": 75,
+        "Percent": 100,
+        "Count": 30000
+      }
+    ]
+  },
+  "HeaderSizes": {
+    "Count": 30000,
+    "Min": 75,
+    "Max": 75,
+    "Sum": 2250000,
+    "Avg": 75,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 75,
+        "End": 75,
+        "Percent": 100,
+        "Count": 30000
+      }
+    ]
+  },
+  "Sockets": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "SocketCount": 4,
+  "ConnectionStats": {
+    "Count": 4,
+    "Min": 0.000215483,
+    "Max": 0.002716916,
+    "Sum": 0.0035735619999999997,
+    "Avg": 0.0008933904999999999,
+    "StdDev": 0.0010545197372914604,
+    "Data": [
+      {
+        "Start": 0.000215483,
+        "End": 0.00030000000000000003,
+        "Percent": 50,
+        "Count": 2
+      },
+      {
+        "Start": 0.00030000000000000003,
+        "End": 0.0004,
+        "Percent": 75,
+        "Count": 1
+      },
+      {
+        "Start": 0.0025,
+        "End": 0.002716916,
+        "Percent": 100,
+        "Count": 1
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 1,
+        "Value": 0.000215483
+      },
+      {
+        "Percentile": 50,
+        "Value": 0.00030000000000000003
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.0026301496000000002
+      },
+      {
+        "Percentile": 95,
+        "Value": 0.0026735328
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.00270823936
+      }
+    ]
+  },
+  "AbortOn": 0
+}

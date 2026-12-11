@@ -1,0 +1,80 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-__NN__
+  labels: {skripsi: s3, tenant: "__NN__"}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: quota, namespace: tenant-__NN__}
+spec:
+  hard: {pods: "10", requests.cpu: "1", requests.memory: 1Gi, limits.memory: 4Gi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: tenant-__NN__}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: tenant-__NN__}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-intra, namespace: tenant-__NN__}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: [{from: [{podSelector: {}}]}]
+  egress: [{to: [{podSelector: {}}]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  namespace: tenant-__NN__
+  labels: {app: server}
+  annotations: __SERVER_ANNO__
+spec:
+  nodeSelector: {kubernetes.io/hostname: __W2__}
+  containers:
+    - name: nettools
+      image: __NETTOOLS__
+      imagePullPolicy: IfNotPresent
+      command: [iperf3, -s, -J, -p, "5201"]
+      ports: [{containerPort: 5201}]
+      readinessProbe: {tcpSocket: {port: 5201}, periodSeconds: 2}
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: server, namespace: tenant-__NN__}
+spec:
+  selector: {app: server}
+  ports: [{name: iperf3, port: 5201, targetPort: 5201, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: tenant-__NN__
+  labels: {app: client}
+  annotations: __CLIENT_ANNO__
+spec:
+  nodeSelector: {kubernetes.io/hostname: __W1__}
+  containers:
+    - name: nettools
+      image: __NETTOOLS__
+      imagePullPolicy: IfNotPresent
+      command: [sleep, infinity]
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}

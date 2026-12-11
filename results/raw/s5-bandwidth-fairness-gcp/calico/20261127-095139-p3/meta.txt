@@ -1,0 +1,26 @@
+skenario   : s3-gcp
+cni        : calico
+label      : p3
+mulai      : 2026-11-27 09:51:39 WIB
+lingkungan : gcp
+runner     : skripsi-runner, 7.0.0-1017-gcp
+k8s        : v1.35.8 (kubeadm, tanpa kube-proxy), context skripsi-gcp
+node       : skripsi-control-plane | e2-standard-2 asia-southeast2-a | 2 vCPU | AMD EPYC 7B12 | kernel 7.0.0-1017-gcp
+node       : skripsi-worker | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+node       : skripsi-worker2 | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+calico     : v3.32.2 | cilium: 1.20.2
+image      : fortio/fortio:1.76.0, python:3.12.16-alpine3.24
+probe      : interval 20 ms, timeout 200 ms
+mode       : putaran
+tenant     : 4 (tenant-01 -P 8 agresif; tenant-02..04 -P 1 normal), klien skripsi-worker -> server skripsi-worker2
+limit      : 1500M (1500000000 bit/s) per pod pada kondisi egress & ingress
+durasi     : omit 10s + ukur 30s (total iperf3 40s), jeda 5s
+s3_bw_mode : SKRIPSI_S3_BW=1
+nettools   : local/nettools:1 (sha256:83413711365683d4f64f53ac025145c507a9a5d4cce0c3810b7b2e73c2a39eaa)
+coredns    : skripsi-control-plane skripsi-control-plane 
+sysctl skripsi-worker: default_qdisc=fq_codel cc=cubic
+sysctl skripsi-worker2: default_qdisc=fq_codel cc=cubic
+restart unlim: 0
+restart egress: 0
+restart ingress: 0
+selesai    : 2026-11-27 09:56:40 WIB

@@ -1,0 +1,486 @@
+==LOCUST-EXIT 0
+==FILE ob_stats.csv
+Type,Name,Request Count,Failure Count,Median Response Time,Average Response Time,Min Response Time,Max Response Time,Average Content Size,Requests/s,Failures/s,50%,66%,75%,80%,90%,95%,98%,99%,99.9%,99.99%,100%
+GET,/,7,0,15,15.426551714296822,12.757206000003407,18.59955899999477,10709.142857142857,0.11524055460091531,0.0,15,16,18,18,19,19,19,19,19,19,19
+GET,/cart,15,0,8,8.446647866666504,7.035927000003994,10.520961999986866,10354.066666666668,0.24694404557338998,0.0,8,9,9,10,10,11,11,11,11,11,11
+POST,/cart,12,0,10,10.701771416658326,8.915310999896064,13.260351000042192,17266.166666666668,0.19755523645871198,0.0,11,11,12,12,12,13,13,13,13,13,13
+POST,/cart/checkout,6,0,13,13.452994833310564,11.90813400000934,14.773458999911782,6906.333333333333,0.09877761822935599,0.0,14,14,14,14,15,15,15,15,15,15,15
+GET,/product/0PUK6V6EV0,7,0,11,11.140909571443965,9.669902000041475,12.851695999984258,8083.714285714285,0.11524055460091531,0.0,11,12,12,12,13,13,13,13,13,13,13
+GET,/product/1YMWWN1N4O,14,0,10,10.151901357143547,9.720727999933843,11.850533000028918,8097.714285714285,0.23048110920183063,0.0,10,10,10,10,11,12,12,12,12,12,12
+GET,/product/2ZYFJ3GM2N,13,0,10,10.43951900000523,9.553397999980007,11.359539000068253,8112.846153846154,0.2140181728302713,0.0,10,11,11,11,11,11,11,11,11,11,11
+GET,/product/66VCHSJNUP,6,0,10,10.669669333348489,9.836505000066609,12.11361800000077,8047.833333333333,0.09877761822935599,0.0,10,10,11,11,12,12,12,12,12,12,12
+GET,/product/6E92ZMYYFZ,7,0,10,11.397945285718183,9.880140999939613,16.039922999993905,8066.142857142857,0.11524055460091531,0.0,10,10,13,13,16,16,16,16,16,16,16
+GET,/product/9SIQT8TOJO,6,0,10.022779999985687,12.91932016664532,10.022779999985687,25.396425999929306,8121.666666666667,0.09877761822935599,0.0,10,10,11,11,25,25,25,25,25,25,25
+GET,/product/L9ECAV7KIM,9,0,10,10.607644444430914,9.412687999997615,13.436692000027506,8071.222222222223,0.14816642734403399,0.0,10,11,11,11,13,13,13,13,13,13,13
+GET,/product/LS4PSXUNUM,8,0,10,15.963017624990528,9.638805000008688,56.18880200006515,8070.25,0.13170349097247466,0.0,11,11,11,11,56,56,56,56,56,56,56
+GET,/product/OLJCESPC7Z,5,0,10,10.260976800020671,9.873936000076355,10.745235000001685,8102.8,0.08231468185779665,0.0,10,10,10,11,11,11,11,11,11,11,11
+POST,/setCurrency,14,0,14,14.740383000007082,12.675090000016098,17.173023999987436,10712.42857142857,0.23048110920183063,0.0,14,15,16,16,17,17,17,17,17,17,17
+,Aggregated,129,0,10,11.641971162790846,7.035927000003994,56.18880200006515,9577.511627906977,2.1237187919311538,0.0,10,11,13,13,15,16,19,25,56,56,56
+
+==FILE ob_failures.csv
+Method,Name,Error,Occurrences
+
+==FILE ob_exceptions.csv
+Count,Message,Traceback,Nodes
+
+==FILE stats.json
+[
+    {
+        "name": "/",
+        "method": "GET",
+        "last_request_timestamp": 1795302895.4379694,
+        "start_time": 1795302852.6198428,
+        "num_requests": 7,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 107.98586200007776,
+        "max_response_time": 18.59955899999477,
+        "min_response_time": 12.757206000003407,
+        "total_content_length": 74964,
+        "response_times": {
+            "16": 1,
+            "15": 2,
+            "13": 1,
+            "14": 1,
+            "18": 1,
+            "19": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302852": 1,
+            "1795302857": 1,
+            "1795302861": 1,
+            "1795302875": 1,
+            "1795302879": 1,
+            "1795302895": 2
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/setCurrency",
+        "method": "POST",
+        "last_request_timestamp": 1795302912.2737658,
+        "start_time": 1795302852.6198528,
+        "num_requests": 14,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 206.36536200009914,
+        "max_response_time": 17.173023999987436,
+        "min_response_time": 12.675090000016098,
+        "total_content_length": 149974,
+        "response_times": {
+            "14": 7,
+            "17": 2,
+            "15": 2,
+            "16": 2,
+            "13": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302854": 1,
+            "1795302861": 1,
+            "1795302863": 1,
+            "1795302867": 1,
+            "1795302869": 2,
+            "1795302880": 1,
+            "1795302883": 2,
+            "1795302895": 1,
+            "1795302896": 1,
+            "1795302904": 1,
+            "1795302909": 1,
+            "1795302912": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/L9ECAV7KIM",
+        "method": "GET",
+        "last_request_timestamp": 1795302913.3623292,
+        "start_time": 1795302852.6198568,
+        "num_requests": 9,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 95.46879999987823,
+        "max_response_time": 13.436692000027506,
+        "min_response_time": 9.412687999997615,
+        "total_content_length": 72641,
+        "response_times": {
+            "11": 3,
+            "13": 1,
+            "10": 4,
+            "9": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302856": 1,
+            "1795302858": 1,
+            "1795302861": 2,
+            "1795302866": 1,
+            "1795302873": 1,
+            "1795302884": 1,
+            "1795302911": 1,
+            "1795302913": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/6E92ZMYYFZ",
+        "method": "GET",
+        "last_request_timestamp": 1795302908.546786,
+        "start_time": 1795302852.6198614,
+        "num_requests": 7,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 79.78561700002729,
+        "max_response_time": 16.039922999993905,
+        "min_response_time": 9.880140999939613,
+        "total_content_length": 56463,
+        "response_times": {
+            "10": 5,
+            "13": 1,
+            "16": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302868": 1,
+            "1795302872": 1,
+            "1795302875": 1,
+            "1795302878": 1,
+            "1795302889": 1,
+            "1795302906": 1,
+            "1795302908": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/cart",
+        "method": "GET",
+        "last_request_timestamp": 1795302911.5512784,
+        "start_time": 1795302852.6198645,
+        "num_requests": 15,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 126.69971799999757,
+        "max_response_time": 10.520961999986866,
+        "min_response_time": 7.035927000003994,
+        "total_content_length": 155311,
+        "response_times": {
+            "7": 2,
+            "8": 7,
+            "10": 2,
+            "9": 3,
+            "11": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302852": 1,
+            "1795302868": 1,
+            "1795302873": 1,
+            "1795302875": 3,
+            "1795302879": 1,
+            "1795302887": 1,
+            "1795302889": 1,
+            "1795302897": 1,
+            "1795302899": 1,
+            "1795302901": 1,
+            "1795302903": 1,
+            "1795302907": 1,
+            "1795302911": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/1YMWWN1N4O",
+        "method": "GET",
+        "last_request_timestamp": 1795302913.3603868,
+        "start_time": 1795302852.61987,
+        "num_requests": 14,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 142.12661900000967,
+        "max_response_time": 11.850533000028918,
+        "min_response_time": 9.720727999933843,
+        "total_content_length": 113368,
+        "response_times": {
+            "11": 1,
+            "12": 1,
+            "10": 12
+        },
+        "num_reqs_per_sec": {
+            "1795302852": 1,
+            "1795302859": 1,
+            "1795302863": 1,
+            "1795302881": 1,
+            "1795302884": 2,
+            "1795302888": 1,
+            "1795302890": 2,
+            "1795302896": 1,
+            "1795302898": 1,
+            "1795302903": 1,
+            "1795302906": 1,
+            "1795302913": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/66VCHSJNUP",
+        "method": "GET",
+        "last_request_timestamp": 1795302908.8650389,
+        "start_time": 1795302852.6198742,
+        "num_requests": 6,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 64.01801600009094,
+        "max_response_time": 12.11361800000077,
+        "min_response_time": 9.836505000066609,
+        "total_content_length": 48287,
+        "response_times": {
+            "11": 1,
+            "10": 4,
+            "12": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302854": 1,
+            "1795302862": 1,
+            "1795302867": 1,
+            "1795302881": 1,
+            "1795302889": 1,
+            "1795302908": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/0PUK6V6EV0",
+        "method": "GET",
+        "last_request_timestamp": 1795302904.5745692,
+        "start_time": 1795302852.619878,
+        "num_requests": 7,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 77.98636700010775,
+        "max_response_time": 12.851695999984258,
+        "min_response_time": 9.669902000041475,
+        "total_content_length": 56586,
+        "response_times": {
+            "11": 3,
+            "13": 1,
+            "12": 2,
+            "10": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302854": 1,
+            "1795302855": 1,
+            "1795302861": 1,
+            "1795302864": 1,
+            "1795302866": 1,
+            "1795302889": 1,
+            "1795302904": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/cart",
+        "method": "POST",
+        "last_request_timestamp": 1795302911.8495693,
+        "start_time": 1795302852.6198816,
+        "num_requests": 12,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 128.42125699989992,
+        "max_response_time": 13.260351000042192,
+        "min_response_time": 8.915310999896064,
+        "total_content_length": 207194,
+        "response_times": {
+            "13": 1,
+            "11": 3,
+            "10": 4,
+            "12": 2,
+            "9": 2
+        },
+        "num_reqs_per_sec": {
+            "1795302853": 1,
+            "1795302854": 1,
+            "1795302862": 1,
+            "1795302864": 1,
+            "1795302866": 1,
+            "1795302882": 1,
+            "1795302891": 2,
+            "1795302898": 1,
+            "1795302906": 1,
+            "1795302908": 1,
+            "1795302911": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/9SIQT8TOJO",
+        "method": "GET",
+        "last_request_timestamp": 1795302898.0887847,
+        "start_time": 1795302852.6198857,
+        "num_requests": 6,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 77.51592099987192,
+        "max_response_time": 25.396425999929306,
+        "min_response_time": 10.022779999985687,
+        "total_content_length": 48730,
+        "response_times": {
+            "10": 4,
+            "11": 1,
+            "25": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302853": 1,
+            "1795302857": 1,
+            "1795302867": 1,
+            "1795302881": 1,
+            "1795302896": 1,
+            "1795302898": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/2ZYFJ3GM2N",
+        "method": "GET",
+        "last_request_timestamp": 1795302906.274602,
+        "start_time": 1795302852.6198893,
+        "num_requests": 13,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 135.713747000068,
+        "max_response_time": 11.359539000068253,
+        "min_response_time": 9.553397999980007,
+        "total_content_length": 105467,
+        "response_times": {
+            "10": 7,
+            "11": 6
+        },
+        "num_reqs_per_sec": {
+            "1795302856": 1,
+            "1795302859": 1,
+            "1795302864": 1,
+            "1795302867": 1,
+            "1795302872": 1,
+            "1795302887": 1,
+            "1795302891": 1,
+            "1795302898": 1,
+            "1795302902": 2,
+            "1795302904": 1,
+            "1795302905": 1,
+            "1795302906": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/LS4PSXUNUM",
+        "method": "GET",
+        "last_request_timestamp": 1795302913.1758456,
+        "start_time": 1795302852.619893,
+        "num_requests": 8,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 127.70414099992422,
+        "max_response_time": 56.18880200006515,
+        "min_response_time": 9.638805000008688,
+        "total_content_length": 64562,
+        "response_times": {
+            "11": 3,
+            "56": 1,
+            "10": 4
+        },
+        "num_reqs_per_sec": {
+            "1795302855": 2,
+            "1795302881": 1,
+            "1795302891": 1,
+            "1795302902": 1,
+            "1795302904": 1,
+            "1795302908": 1,
+            "1795302913": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/cart/checkout",
+        "method": "POST",
+        "last_request_timestamp": 1795302908.5712407,
+        "start_time": 1795302852.6198962,
+        "num_requests": 6,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 80.71796899986339,
+        "max_response_time": 14.773458999911782,
+        "min_response_time": 11.90813400000934,
+        "total_content_length": 41438,
+        "response_times": {
+            "14": 2,
+            "13": 2,
+            "12": 1,
+            "15": 1
+        },
+        "num_reqs_per_sec": {
+            "1795302864": 1,
+            "1795302866": 1,
+            "1795302882": 1,
+            "1795302898": 1,
+            "1795302906": 1,
+            "1795302908": 1
+        },
+        "num_fail_per_sec": {}
+    },
+    {
+        "name": "/product/OLJCESPC7Z",
+        "method": "GET",
+        "last_request_timestamp": 1795302899.241077,
+        "start_time": 1795302864.2652862,
+        "num_requests": 5,
+        "num_none_requests": 0,
+        "num_failures": 0,
+        "total_response_time": 51.30488400010336,
+        "max_response_time": 10.745235000001685,
+        "min_response_time": 9.873936000076355,
+        "total_content_length": 40514,
+        "response_times": {
+            "11": 1,
+            "10": 4
+        },
+        "num_reqs_per_sec": {
+            "1795302864": 1,
+            "1795302873": 1,
+            "1795302877": 1,
+            "1795302882": 1,
+            "1795302899": 1
+        },
+        "num_fail_per_sec": {}
+    }
+]
+
+==FILE locust.log
+[2026-11-21 23:13:45,606] lg-u10-g2vw8/INFO/locust.main: Starting Locust 2.43.0
+[2026-11-21 23:13:45,607] lg-u10-g2vw8/INFO/locust.main: Run time limit set to 90 seconds
+[2026-11-21 23:13:45,607] lg-u10-g2vw8/INFO/locust.runners: Ramping to 10 users at a rate of 0.33 per second
+[2026-11-21 23:14:12,619] lg-u10-g2vw8/INFO/locust.runners: All users spawned: {"WebsiteUser": 10} (10 total users)
+[2026-11-21 23:14:12,619] lg-u10-g2vw8/INFO/locust.runners: Resetting stats
+
+[2026-11-21 23:15:14,416] lg-u10-g2vw8/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-21 23:15:14,438] lg-u10-g2vw8/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /                                                                                  0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /cart                                                                              0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+POST     /cart                                                                              0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+POST     /cart/checkout                                                                     0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/0PUK6V6EV0                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/1YMWWN1N4O                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/2ZYFJ3GM2N                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/66VCHSJNUP                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/6E92ZMYYFZ                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/9SIQT8TOJO                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/L9ECAV7KIM                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/LS4PSXUNUM                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+GET      /product/OLJCESPC7Z                                                                0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+POST     /setCurrency                                                                       0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       129     0(0.00%) |     11       7      56     10 |    2.12        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             10     11     13     13     15     16     19     25     56     56     56    129
+
+==END

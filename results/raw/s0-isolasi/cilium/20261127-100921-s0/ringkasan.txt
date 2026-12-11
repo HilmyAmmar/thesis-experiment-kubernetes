@@ -1,0 +1,9 @@
+# s0-isolasi — cilium — 2026-11-27 10:09:24 WIB
+OK     1 intra-tenant via Service             harapan=ok   hasil=ok/ok/ok
+OK     2 intra-tenant via IP pod              harapan=ok   hasil=ok/ok/ok
+OK     3 lintas 01→02 via Service           harapan=fail hasil=fail/fail/fail
+OK     4 lintas 02→01 via Service           harapan=fail hasil=fail/fail/fail
+OK     5 lintas 01→02 via IP pod            harapan=fail hasil=fail/fail/fail
+OK     6 DNS nama Service tenant lain         harapan=ok   hasil=ok/ok/ok
+
+HASIL: LULUS (isolasi sesuai harapan)

@@ -1,0 +1,4 @@
+skenario,M1 connection setup,M3 throughput,M3 throughput (pesan kecil),M4 latency p50,M4 latency p99,M5a loss/error,M6 retransmission,M7 jitter,M8 CPU host per unit,M9 CPU agent,M9 RAM agent
+TCP,J0 = · J1 Calico · J2 = · J3 =,J0 = · J1 Calico · J2 = · J3 =,J0 = · J1 Calico · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,— andal (lihat M6),J0 = · J1 = · J2 = · J3 =,— lihat M4,J0 = · J1 Calico · J2 = · J3 =,=,Calico
+UDP,— tanpa koneksi,J0 = · J1 Calico · J2 = · J3 =,J0 = · J1 Calico · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,— tidak ada retransmisi,J0 = · J1 = · J2 = · J3 =,J0 = · J1 Calico · J2 = · J3 =,=,Calico
+HTTP,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,— satu ukuran request,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,J0 = · J1 = · J2 = · J3 =,— lihat M4,J0 = · J1 = · J2 = · J3 =,=,Calico

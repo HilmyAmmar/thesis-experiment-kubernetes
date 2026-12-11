@@ -1,0 +1,340 @@
+# Template for one S3 tenant (01 = 01..04); rendered four times by 06-scenarios/s3-fairness/run.sh.
+# Each tenant gets an isolated namespace (default-deny + allow-dns + allow-intra), a ResourceQuota without pod CPU
+# limits (K23), an iperf3 server (-s -J) behind a ClusterIP Service on W2, and an iperf3 client pod on W1.
+# Optional bandwidth annotations ({}, {"kubernetes.io/ingress-bandwidth": "1500M"}) apply kubernetes.io/{egress,ingress}-bandwidth.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-01
+  labels: {skripsi: s3, tenant: "01"}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: quota, namespace: tenant-01}
+spec:
+  hard: {pods: "10", requests.cpu: "1", requests.memory: 1Gi, limits.memory: 4Gi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: tenant-01}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: tenant-01}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-intra, namespace: tenant-01}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: [{from: [{podSelector: {}}]}]
+  egress: [{to: [{podSelector: {}}]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  namespace: tenant-01
+  labels: {app: server}
+  annotations: {"kubernetes.io/ingress-bandwidth": "1500M"}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker2}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [iperf3, -s, -J, -p, "5201"]
+      ports: [{containerPort: 5201}]
+      readinessProbe: {tcpSocket: {port: 5201}, periodSeconds: 2}
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: server, namespace: tenant-01}
+spec:
+  selector: {app: server}
+  ports: [{name: iperf3, port: 5201, targetPort: 5201, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: tenant-01
+  labels: {app: client}
+  annotations: {}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [sleep, infinity]
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+# Template for one S3 tenant (02 = 01..04); rendered four times by 06-scenarios/s3-fairness/run.sh.
+# Each tenant gets an isolated namespace (default-deny + allow-dns + allow-intra), a ResourceQuota without pod CPU
+# limits (K23), an iperf3 server (-s -J) behind a ClusterIP Service on W2, and an iperf3 client pod on W1.
+# Optional bandwidth annotations ({}, {"kubernetes.io/ingress-bandwidth": "1500M"}) apply kubernetes.io/{egress,ingress}-bandwidth.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-02
+  labels: {skripsi: s3, tenant: "02"}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: quota, namespace: tenant-02}
+spec:
+  hard: {pods: "10", requests.cpu: "1", requests.memory: 1Gi, limits.memory: 4Gi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: tenant-02}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: tenant-02}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-intra, namespace: tenant-02}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: [{from: [{podSelector: {}}]}]
+  egress: [{to: [{podSelector: {}}]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  namespace: tenant-02
+  labels: {app: server}
+  annotations: {"kubernetes.io/ingress-bandwidth": "1500M"}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker2}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [iperf3, -s, -J, -p, "5201"]
+      ports: [{containerPort: 5201}]
+      readinessProbe: {tcpSocket: {port: 5201}, periodSeconds: 2}
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: server, namespace: tenant-02}
+spec:
+  selector: {app: server}
+  ports: [{name: iperf3, port: 5201, targetPort: 5201, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: tenant-02
+  labels: {app: client}
+  annotations: {}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [sleep, infinity]
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+# Template for one S3 tenant (03 = 01..04); rendered four times by 06-scenarios/s3-fairness/run.sh.
+# Each tenant gets an isolated namespace (default-deny + allow-dns + allow-intra), a ResourceQuota without pod CPU
+# limits (K23), an iperf3 server (-s -J) behind a ClusterIP Service on W2, and an iperf3 client pod on W1.
+# Optional bandwidth annotations ({}, {"kubernetes.io/ingress-bandwidth": "1500M"}) apply kubernetes.io/{egress,ingress}-bandwidth.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-03
+  labels: {skripsi: s3, tenant: "03"}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: quota, namespace: tenant-03}
+spec:
+  hard: {pods: "10", requests.cpu: "1", requests.memory: 1Gi, limits.memory: 4Gi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: tenant-03}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: tenant-03}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-intra, namespace: tenant-03}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: [{from: [{podSelector: {}}]}]
+  egress: [{to: [{podSelector: {}}]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  namespace: tenant-03
+  labels: {app: server}
+  annotations: {"kubernetes.io/ingress-bandwidth": "1500M"}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker2}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [iperf3, -s, -J, -p, "5201"]
+      ports: [{containerPort: 5201}]
+      readinessProbe: {tcpSocket: {port: 5201}, periodSeconds: 2}
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: server, namespace: tenant-03}
+spec:
+  selector: {app: server}
+  ports: [{name: iperf3, port: 5201, targetPort: 5201, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: tenant-03
+  labels: {app: client}
+  annotations: {}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [sleep, infinity]
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+# Template for one S3 tenant (04 = 01..04); rendered four times by 06-scenarios/s3-fairness/run.sh.
+# Each tenant gets an isolated namespace (default-deny + allow-dns + allow-intra), a ResourceQuota without pod CPU
+# limits (K23), an iperf3 server (-s -J) behind a ClusterIP Service on W2, and an iperf3 client pod on W1.
+# Optional bandwidth annotations ({}, {"kubernetes.io/ingress-bandwidth": "1500M"}) apply kubernetes.io/{egress,ingress}-bandwidth.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-04
+  labels: {skripsi: s3, tenant: "04"}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: quota, namespace: tenant-04}
+spec:
+  hard: {pods: "10", requests.cpu: "1", requests.memory: 1Gi, limits.memory: 4Gi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: tenant-04}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: tenant-04}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-intra, namespace: tenant-04}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: [{from: [{podSelector: {}}]}]
+  egress: [{to: [{podSelector: {}}]}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  namespace: tenant-04
+  labels: {app: server}
+  annotations: {"kubernetes.io/ingress-bandwidth": "1500M"}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker2}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [iperf3, -s, -J, -p, "5201"]
+      ports: [{containerPort: 5201}]
+      readinessProbe: {tcpSocket: {port: 5201}, periodSeconds: 2}
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: server, namespace: tenant-04}
+spec:
+  selector: {app: server}
+  ports: [{name: iperf3, port: 5201, targetPort: 5201, protocol: TCP}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: tenant-04
+  labels: {app: client}
+  annotations: {}
+spec:
+  nodeSelector: {kubernetes.io/hostname: skripsi-worker}
+  containers:
+    - name: nettools
+      image: local/nettools:1
+      imagePullPolicy: IfNotPresent
+      command: [sleep, infinity]
+      resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 512Mi}}
+---

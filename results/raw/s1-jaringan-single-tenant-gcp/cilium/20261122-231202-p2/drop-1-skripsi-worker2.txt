@@ -1,0 +1,16 @@
+REASON                                            DIRECTION   PACKETS     BYTES          LINE   FILE
+Interface                                         INGRESS     105190592   323353808025   1248   bpf_host.c
+Interface                                         INGRESS     453         19026          1268   bpf_host.c
+Interface                                         INGRESS     64499383    205327363110   564    bpf_overlay.c
+Interface                                         INGRESS     8           560            1282   bpf_host.c
+LB: sock cgroup: Reverse entry delete succeeded   EGRESS      4           0              1310   bpf_sock.c
+Policy denied                                     EGRESS      3           222            1663   bpf_lxc.c
+Success                                           EGRESS      101         17787          1359   bpf_lxc.c
+Success                                           EGRESS      20250133    1802827083     34     encap.h
+Success                                           EGRESS      20250589    2815352969     1655   bpf_host.c
+Success                                           EGRESS      34612443    3032213032     470    nodeport_egress.h
+Success                                           EGRESS      504         37208          1918   bpf_host.c
+Success                                           EGRESS      5835        424856         1389   bpf_lxc.c
+Success                                           INGRESS     10820       883442         152    local_delivery.h
+Success                                           INGRESS     64509715    205328210464   2316   bpf_lxc.c
+Unsupported L3 protocol                           EGRESS      46          3580           1841   bpf_lxc.c

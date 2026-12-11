@@ -1,0 +1,21 @@
+skenario   : s1-gcp
+cni        : cilium
+label      : p8
+mulai      : 2026-11-27 20:05:43 WIB
+lingkungan : gcp
+runner     : skripsi-runner, 7.0.0-1017-gcp
+k8s        : v1.35.8 (kubeadm, tanpa kube-proxy), context skripsi-gcp
+node       : skripsi-control-plane | e2-standard-2 asia-southeast2-a | 2 vCPU | AMD EPYC 7B12 | kernel 7.0.0-1017-gcp
+node       : skripsi-worker | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+node       : skripsi-worker2 | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+calico     : v3.32.2 | cilium: 1.20.2
+image      : fortio/fortio:1.76.0, python:3.12.16-alpine3.24
+probe      : interval 20 ms, timeout 200 ms
+mode       : putaran
+order      : 50 20 10 5 (desc)
+trials     : 10 pasang (deny + allow), probe 3.5s (ubah di 1.0s, interval 20ms, timeout 200ms)
+idle_win   : settle 32s + ukur 32s
+http       : M2 (-keepalive=false) & M3 (keepalive), 200 qps, -c 4, 20s, -r 0.0001 (urutan m3 m2)
+clock_host : skripsi-worker (t0 API driver & t1 probe berbagi satu jam kernel di skripsi-worker)
+coredns    : skripsi-control-plane skripsi-control-plane 
+selesai    : 2026-11-27 20:22:43 WIB

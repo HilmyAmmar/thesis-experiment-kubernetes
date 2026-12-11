@@ -1,0 +1,61 @@
+placement,level,metric,title,n_calico,calico_median,calico_min,calico_max,n_cilium,cilium_median,cilium_min,cilium_max,diff_pct,ranges_overlap,mw_p,verdict
+local,L0,p50_ms,Victim p50 (ms),20,0.1269,0.1236,0.1303,20,0.1313,0.1274,0.1337,3.4423,yes,0.0000,tendency: Calico
+local,L0,p99_ms,Victim p99 (ms),20,0.1994,0.1991,0.1997,20,0.1993,0.1991,0.1995,-0.0503,yes,0.0112,tendency: Cilium
+local,L0,w1_cores,Worker 1 busy CPU (cores),20,0.1725,0.1603,0.1894,20,0.1739,0.1602,0.1802,0.7866,yes,0.9893,equivalent
+local,L0,w2_cores,Worker 2 busy CPU (cores),20,0.0312,0.0283,0.0480,20,0.0307,0.0277,0.0370,-1.4893,yes,0.5249,equivalent
+local,L0,w1_softirq_pct,Worker 1 softirq (%),20,0.8367,0.7723,0.9218,20,0.9934,0.8730,1.1137,18.7260,yes,0.0000,tendency: Calico
+local,L0,w2_softirq_pct,Worker 2 softirq (%),20,0.1583,0.1333,0.2167,20,0.1834,0.1501,0.2247,15.8667,yes,0.0001,tendency: Calico
+local,L1,p50_ms,Victim p50 (ms),20,0.1580,0.1566,0.1589,20,0.1640,0.1620,0.1658,3.7558,no,0.0000,Calico
+local,L1,p99_ms,Victim p99 (ms),20,0.5082,0.4918,0.5262,20,0.5215,0.4951,0.5544,2.6193,yes,0.0004,tendency: Calico
+local,L1,w1_cores,Worker 1 busy CPU (cores),20,1.7797,1.7630,1.7946,20,1.8453,1.8065,1.8722,3.6898,no,0.0000,Calico
+local,L1,w2_cores,Worker 2 busy CPU (cores),20,0.0315,0.0277,0.0397,20,0.0313,0.0267,0.0343,-0.5213,yes,0.3648,equivalent
+local,L1,w1_softirq_pct,Worker 1 softirq (%),20,15.5317,15.2914,15.8737,20,17.4751,17.0237,17.9589,12.5124,no,0.0000,Calico
+local,L1,w2_softirq_pct,Worker 2 softirq (%),20,0.1541,0.1250,0.1915,20,0.1749,0.1583,0.2247,13.5052,yes,0.0000,tendency: Calico
+local,L2,p50_ms,Victim p50 (ms),20,0.2313,0.2208,0.2387,20,0.2440,0.2353,0.2540,5.5180,yes,0.0000,tendency: Calico
+local,L2,p99_ms,Victim p99 (ms),20,1.0579,0.9142,1.2608,20,1.0424,0.9183,1.3780,-1.4713,yes,0.5468,equivalent
+local,L2,w1_cores,Worker 1 busy CPU (cores),20,3.1709,3.1224,3.2209,20,3.2373,3.1680,3.2979,2.0924,yes,0.0000,tendency: Calico
+local,L2,w2_cores,Worker 2 busy CPU (cores),20,0.0308,0.0273,0.0373,20,0.0308,0.0281,0.0363,-0.0034,yes,0.8181,equivalent
+local,L2,w1_softirq_pct,Worker 1 softirq (%),20,25.9609,25.6137,26.4169,20,28.7969,27.8952,29.8533,10.9239,no,0.0000,Calico
+local,L2,w2_softirq_pct,Worker 2 softirq (%),20,0.1500,0.1167,0.1915,20,0.1751,0.1500,0.2246,16.7737,yes,0.0000,tendency: Calico
+local,L3,p50_ms,Victim p50 (ms),20,0.3345,0.3211,0.3448,20,0.3848,0.3723,0.4045,15.0524,no,0.0000,Calico
+local,L3,p99_ms,Victim p99 (ms),20,1.3247,1.2717,1.3642,20,1.3356,1.2920,1.3776,0.8254,yes,0.2315,equivalent
+local,L3,w1_cores,Worker 1 busy CPU (cores),20,3.7179,3.6773,3.7434,20,3.7949,3.7677,3.8343,2.0715,no,0.0000,Calico
+local,L3,w2_cores,Worker 2 busy CPU (cores),20,0.0317,0.0277,0.0367,20,0.0315,0.0277,0.0370,-0.4930,yes,0.8181,equivalent
+local,L3,w1_softirq_pct,Worker 1 softirq (%),20,27.5304,26.9095,27.8634,20,30.6291,30.2082,32.4979,11.2555,no,0.0000,Calico
+local,L3,w2_softirq_pct,Worker 2 softirq (%),20,0.1542,0.1167,0.1916,20,0.1877,0.1533,0.2416,21.7391,yes,0.0000,tendency: Calico
+local,Lmax,p50_ms,Victim p50 (ms),20,0.2300,0.2173,0.2384,20,0.2364,0.2267,0.2425,2.7536,yes,0.0000,tendency: Calico
+local,Lmax,p99_ms,Victim p99 (ms),20,0.6756,0.5976,0.7542,20,0.6817,0.5879,0.7692,0.8963,yes,0.3983,equivalent
+local,Lmax,w1_cores,Worker 1 busy CPU (cores),20,3.9862,3.9689,3.9934,20,3.9855,3.9764,3.9914,-0.0166,yes,0.6073,equivalent
+local,Lmax,w2_cores,Worker 2 busy CPU (cores),20,0.0320,0.0280,0.0363,20,0.0310,0.0283,0.0356,-3.0038,yes,0.6395,equivalent
+local,Lmax,w1_softirq_pct,Worker 1 softirq (%),20,25.3944,24.6095,26.0213,20,29.4883,28.8007,29.6848,16.1214,no,0.0000,Calico
+local,Lmax,w2_softirq_pct,Worker 2 softirq (%),20,0.1612,0.1167,0.1750,20,0.1833,0.1584,0.2175,13.7123,yes,0.0000,tendency: Calico
+cross,L0,p50_ms,Victim p50 (ms),20,0.1659,0.1600,0.1928,20,0.1691,0.1617,0.1834,1.9584,yes,0.9042,equivalent
+cross,L0,p99_ms,Victim p99 (ms),20,0.2971,0.2955,0.3251,20,0.2972,0.2957,0.2983,0.0297,yes,0.4945,equivalent
+cross,L0,w1_cores,Worker 1 busy CPU (cores),20,0.1274,0.1165,0.1492,20,0.1213,0.1115,0.1362,-4.8444,yes,0.0045,tendency: Cilium
+cross,L0,w2_cores,Worker 2 busy CPU (cores),20,0.1136,0.0951,0.1337,20,0.1183,0.1083,0.1284,4.1204,yes,0.0596,equivalent
+cross,L0,w1_softirq_pct,Worker 1 softirq (%),20,1.0997,0.9986,1.1663,20,1.1923,1.1055,1.3883,8.4146,yes,0.0000,tendency: Calico
+cross,L0,w2_softirq_pct,Worker 2 softirq (%),20,0.9055,0.8318,1.0529,20,1.0040,0.9126,1.0869,10.8793,yes,0.0041,tendency: Calico
+cross,L1,p50_ms,Victim p50 (ms),20,0.1716,0.1672,0.1916,20,0.1750,0.1693,0.1853,1.9861,yes,0.1344,equivalent
+cross,L1,p99_ms,Victim p99 (ms),20,0.3208,0.2982,0.3793,20,0.3393,0.2988,0.3958,5.7608,yes,0.6588,equivalent
+cross,L1,w1_cores,Worker 1 busy CPU (cores),20,0.4274,0.4080,0.4466,20,0.4363,0.4041,0.4631,2.0793,yes,0.0073,tendency: Calico
+cross,L1,w2_cores,Worker 2 busy CPU (cores),20,0.4625,0.4247,0.4873,20,0.4701,0.4422,0.4896,1.6501,yes,0.2648,equivalent
+cross,L1,w1_softirq_pct,Worker 1 softirq (%),20,7.3795,6.7266,7.6685,20,7.7197,7.2282,8.3677,4.6108,yes,0.0000,tendency: Calico
+cross,L1,w2_softirq_pct,Worker 2 softirq (%),20,7.2805,6.4695,7.7807,20,7.3483,6.7620,8.1413,0.9313,yes,0.3834,equivalent
+cross,L2,p50_ms,Victim p50 (ms),20,0.1932,0.1827,0.2094,20,0.1957,0.1846,0.2071,1.2881,yes,0.2211,equivalent
+cross,L2,p99_ms,Victim p99 (ms),20,0.3824,0.3645,0.3880,20,0.3815,0.3718,0.3893,-0.2311,yes,0.6980,equivalent
+cross,L2,w1_cores,Worker 1 busy CPU (cores),20,0.7000,0.6650,0.7083,20,0.7061,0.6721,0.7869,0.8702,yes,0.0430,tendency: Calico
+cross,L2,w2_cores,Worker 2 busy CPU (cores),20,0.7656,0.6889,0.7948,20,0.7574,0.7108,0.8602,-1.0647,yes,0.6017,equivalent
+cross,L2,w1_softirq_pct,Worker 1 softirq (%),20,13.0095,12.5253,13.5415,20,13.4320,12.7521,15.1556,3.2472,yes,0.0009,tendency: Calico
+cross,L2,w2_softirq_pct,Worker 2 softirq (%),20,12.5930,11.0658,13.3262,20,12.5046,11.6344,14.5058,-0.7016,yes,0.9680,equivalent
+cross,L3,p50_ms,Victim p50 (ms),20,0.2273,0.2183,0.2355,20,0.2259,0.2201,0.2324,-0.5842,yes,0.4612,equivalent
+cross,L3,p99_ms,Victim p99 (ms),20,0.4551,0.4257,0.5842,20,0.4436,0.4062,0.5462,-2.5320,yes,0.1081,equivalent
+cross,L3,w1_cores,Worker 1 busy CPU (cores),20,1.0385,1.0090,1.0566,20,1.0444,0.9586,1.0791,0.5661,yes,0.0911,equivalent
+cross,L3,w2_cores,Worker 2 busy CPU (cores),20,1.0369,0.9103,1.0826,20,1.0306,0.9512,1.0556,-0.6035,yes,0.3834,equivalent
+cross,L3,w1_softirq_pct,Worker 1 softirq (%),20,20.1035,19.3234,20.8234,20,20.7313,18.0124,21.8740,3.1230,yes,0.0004,tendency: Calico
+cross,L3,w2_softirq_pct,Worker 2 softirq (%),20,17.2717,14.7299,17.9443,20,17.2896,15.8224,17.8244,0.1038,yes,0.8831,equivalent
+cross,Lmax,p50_ms,Victim p50 (ms),20,0.3735,0.2648,0.4423,20,0.3712,0.3100,0.4526,-0.6188,yes,0.7994,equivalent
+cross,Lmax,p99_ms,Victim p99 (ms),20,0.7803,0.6856,1.1905,20,0.7794,0.6965,2.8783,-0.1115,yes,0.7584,equivalent
+cross,Lmax,w1_cores,Worker 1 busy CPU (cores),20,1.2934,1.1628,1.3404,20,1.3054,1.2631,1.3519,0.9229,yes,0.0559,equivalent
+cross,Lmax,w2_cores,Worker 2 busy CPU (cores),20,1.6565,1.5268,1.8054,20,1.7116,1.5064,1.8239,3.3222,yes,0.3273,equivalent
+cross,Lmax,w1_softirq_pct,Worker 1 softirq (%),20,25.4644,22.8089,26.3352,20,26.1597,25.4340,26.9660,2.7302,yes,0.0003,tendency: Calico
+cross,Lmax,w2_softirq_pct,Worker 2 softirq (%),20,28.4535,25.7065,30.1230,20,28.8143,25.2224,31.5046,1.2681,yes,0.3689,equivalent

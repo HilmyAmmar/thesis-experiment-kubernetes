@@ -1,0 +1,21 @@
+skenario   : online-boutique-kalibrasi
+cni        : calico
+label      : u50
+mulai      : 2026-11-22 05:50:00 WIB
+lingkungan : gcp
+runner     : skripsi-runner, 7.0.0-1017-gcp
+k8s        : v1.35.8 (kubeadm, tanpa kube-proxy), context skripsi-gcp
+node       : skripsi-control-plane | e2-standard-2 asia-southeast2-a | 2 vCPU | AMD EPYC 7B12 | kernel 7.0.0-1017-gcp
+node       : skripsi-worker | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+node       : skripsi-worker2 | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+calico     : v3.32.2 | cilium: 1.20.2
+image      : fortio/fortio:1.76.0, python:3.12.16-alpine3.24
+probe      : interval 20 ms, timeout 200 ms
+tenant     : 3 (ob-01..ob-03), 1 salinan Online Boutique v0.10.7 per tenant
+beban      : Locust 2.43.0 (image loadgenerator upstream), 50 user per tenant, wait 1-10 s (locustfile upstream)
+durasi     : ramp/pemanasan 30 s (user dinaikkan bertahap, statistik di-reset) + ukur 60 s, semua tenant serentak
+penempatan : grup X/Y (render.py); ganjil X=skripsi-worker Y=skripsi-worker2, genap dibalik
+images.env : sha256 b3b1189c07d84786
+mulai ukur : 1795301438481
+akhir ukur : 1795301499934
+selesai    : 2026-11-22 05:51:40 WIB

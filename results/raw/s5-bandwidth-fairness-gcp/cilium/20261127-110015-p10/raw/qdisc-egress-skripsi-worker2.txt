@@ -1,0 +1,12 @@
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc mq 8002: dev ens4 root 
+qdisc fq 8003: dev ens4 parent 8002:2 limit 10000p flow_limit 100p buckets 32768 orphan_mask 1023 quantum 3028b initial_quantum 15140b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 2s horizon_drop 
+qdisc fq 8004: dev ens4 parent 8002:1 limit 10000p flow_limit 100p buckets 32768 orphan_mask 1023 quantum 3028b initial_quantum 15140b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 2s horizon_drop 
+qdisc noqueue 0: dev cilium_net root refcnt 2 
+qdisc noqueue 0: dev cilium_host root refcnt 2 
+qdisc noqueue 0: dev cilium_vxlan root refcnt 2 
+qdisc noqueue 0: dev lxc_health root refcnt 2 
+qdisc noqueue 0: dev lxc967c9c011641 root refcnt 2 
+qdisc noqueue 0: dev lxc0fe9b10c8d1b root refcnt 2 
+qdisc noqueue 0: dev lxcc09307ee1ccc root refcnt 2 
+qdisc noqueue 0: dev lxcde55ef672993 root refcnt 2 

@@ -1,0 +1,7 @@
+tes,dari,ke,harapan,hasil,status
+1 intra-tenant via Service,tenant-01,tenant-01,ok,ok/ok/ok,OK
+2 intra-tenant via IP pod,tenant-01,tenant-01,ok,ok/ok/ok,OK
+3 lintas 01→02 via Service,tenant-01,tenant-02,fail,fail/fail/fail,OK
+4 lintas 02→01 via Service,tenant-02,tenant-01,fail,fail/fail/fail,OK
+5 lintas 01→02 via IP pod,tenant-01,tenant-02,fail,fail/fail/fail,OK
+6 DNS nama Service tenant lain,tenant-01,tenant-02,ok,ok/ok/ok,OK

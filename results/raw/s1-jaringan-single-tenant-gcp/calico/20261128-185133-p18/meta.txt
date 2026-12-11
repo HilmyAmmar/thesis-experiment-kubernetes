@@ -1,0 +1,41 @@
+skenario   : e2e-gcp
+cni        : calico
+label      : p18
+mulai      : 2026-11-28 18:51:33 WIB
+lingkungan : gcp
+runner     : skripsi-runner, 7.0.0-1017-gcp
+k8s        : v1.35.8 (kubeadm, tanpa kube-proxy), context skripsi-gcp
+node       : skripsi-control-plane | e2-standard-2 asia-southeast2-a | 2 vCPU | AMD EPYC 7B12 | kernel 7.0.0-1017-gcp
+node       : skripsi-worker | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+node       : skripsi-worker2 | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+calico     : v3.32.2 | cilium: 1.20.2
+image      : fortio/fortio:1.76.0, python:3.12.16-alpine3.24
+probe      : interval 20 ms, timeout 200 ms
+desain     : v2 (K27)
+mode       : putaran
+blok       : tcp,udp,http
+durasi     : tes 30s, pemanasan netperf/fortio 5s, iperf3 -O 2, idle 120s
+kalibrasi  : Q=4758 qps, B=968827380 bit/s
+nettools   : local/nettools:1 (sha256:83413711365683d4f64f53ac025145c507a9a5d4cce0c3810b7b2e73c2a39eaa)
+IP         : srv-a=10.244.44.204 srv-b=10.244.25.7 svc=10.96.51.119 host-srv=10.0.1.8
+coredns    : skripsi-control-plane skripsi-control-plane 
+sysctl skripsi-worker: rmem_max=4194304 wmem_max=4194304 cc=cubic autocorking=1
+sysctl skripsi-worker2: rmem_max=4194304 wmem_max=4194304 cc=cubic autocorking=1
+pod CNI    :
+  calico-system     calico-kube-controllers-5cdbc9c4b4-c7dx5        skripsi-worker
+  calico-system     calico-node-j2tds                               skripsi-control-plane
+  calico-system     calico-node-q8kzq                               skripsi-worker2
+  calico-system     calico-node-shlvv                               skripsi-worker
+  calico-system     calico-typha-c8ccd9784-2w69w                    skripsi-worker2
+  calico-system     calico-typha-c8ccd9784-jvk5x                    skripsi-worker
+  calico-system     csi-node-driver-5jslm                           skripsi-control-plane
+  calico-system     csi-node-driver-ffw69                           skripsi-worker2
+  calico-system     csi-node-driver-j7pv7                           skripsi-worker
+  tigera-operator   tigera-operator-676bbdd645-dxnc2                skripsi-worker2
+restart container (harus 0 semua):
+  host-klien   0,0
+  host-srv     0,0
+  klien        0,0
+  srv-a        0,0
+  srv-b        0,0
+selesai    : 2026-11-28 19:22:47 WIB

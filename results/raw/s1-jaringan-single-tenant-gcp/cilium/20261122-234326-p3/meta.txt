@@ -1,0 +1,35 @@
+skenario   : e2e-gcp
+cni        : cilium
+label      : p3
+mulai      : 2026-11-22 23:43:26 WIB
+lingkungan : gcp
+runner     : skripsi-runner, 7.0.0-1017-gcp
+k8s        : v1.35.8 (kubeadm, tanpa kube-proxy), context skripsi-gcp
+node       : skripsi-control-plane | e2-standard-2 asia-southeast2-a | 2 vCPU | AMD EPYC 7B12 | kernel 7.0.0-1017-gcp
+node       : skripsi-worker | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+node       : skripsi-worker2 | n2-standard-4 asia-southeast2-a | 4 vCPU | Intel(R) Xeon(R) CPU @ 2.60GHz | kernel 7.0.0-1017-gcp
+calico     : v3.32.2 | cilium: 1.20.2
+image      : fortio/fortio:1.76.0, python:3.12.16-alpine3.24
+probe      : interval 20 ms, timeout 200 ms
+desain     : v2 (K27)
+mode       : putaran
+blok       : tcp,udp,http
+durasi     : tes 30s, pemanasan netperf/fortio 5s, iperf3 -O 2, idle 120s
+kalibrasi  : Q=4758 qps, B=968827380 bit/s
+nettools   : local/nettools:1 (sha256:83413711365683d4f64f53ac025145c507a9a5d4cce0c3810b7b2e73c2a39eaa)
+IP         : srv-a=10.244.1.113 srv-b=10.244.2.85 svc=10.96.194.166 host-srv=10.0.1.8
+coredns    : skripsi-control-plane skripsi-control-plane 
+sysctl skripsi-worker: rmem_max=4194304 wmem_max=4194304 cc=cubic autocorking=1
+sysctl skripsi-worker2: rmem_max=4194304 wmem_max=4194304 cc=cubic autocorking=1
+pod CNI    :
+  kube-system   cilium-9zsb7                                    skripsi-control-plane
+  kube-system   cilium-operator-5f866b9b69-c9pgn                skripsi-worker
+  kube-system   cilium-qlbc5                                    skripsi-worker
+  kube-system   cilium-v5h76                                    skripsi-worker2
+restart container (harus 0 semua):
+  host-klien   0,0
+  host-srv     0,0
+  klien        0,0
+  srv-a        0,0
+  srv-b        0,0
+selesai    : 2026-11-23 00:14:43 WIB

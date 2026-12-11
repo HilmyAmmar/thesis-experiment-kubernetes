@@ -146,7 +146,7 @@ Jalankan dari akar repositori di *runner*, sebaiknya di dalam `tmux`.
    terpisah. Skrip yang terputus dapat dijalankan ulang dengan perintah yang sama. Setelah selesai, klaster dibangun
    ulang tanpa CNI.
 
-## Mereproduksi analisis dan grafik
+## Mereproduksi analisis
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
@@ -154,7 +154,6 @@ pip install -r requirements.txt
 
 python analysis/s1-jaringan-single-tenant/summarize.py
 python analysis/s1-jaringan-single-tenant/host_check.py
-python analysis/s1-jaringan-single-tenant/charts.py
 python analysis/s1-jaringan-single-tenant/per_instalasi.py
 python analysis/s2-online-boutique/analyze.py --data s2-online-boutique-v2
 python analysis/s2-online-boutique/stats.py --data s2-online-boutique-v2
@@ -165,17 +164,9 @@ python analysis/s4-interferensi/analyze.py --data s4-interferensi-gcp
 python analysis/s4-interferensi/stats.py --data s4-interferensi-gcp
 python analysis/s5-bandwidth-fairness/analyze.py --data s5-bandwidth-fairness-gcp
 python analysis/s5-bandwidth-fairness/stats.py --data s5-bandwidth-fairness-gcp
-
-# sembilan grafik Bab 4
-python analysis/s1-jaringan-single-tenant/chart_selisih.py
-python analysis/s1-jaringan-single-tenant/chart_blok_id.py
-python analysis/s2-online-boutique/chart_id.py
-python analysis/s3-skalabilitas-networkpolicy/chart_id.py
-python analysis/s4-interferensi/chart_id.py
-python analysis/s5-bandwidth-fairness/chart_id.py
 ```
 
-Hasil ditulis ke `results/processed/<data>/`. Di Windows, jalankan dengan `PYTHONUTF8=1`.
+Tabel ringkasan dan hasil uji statistik ditulis ke `results/processed/<data>/`. Di Windows, jalankan dengan `PYTHONUTF8=1`.
 
 ## Aturan pembacaan hasil
 

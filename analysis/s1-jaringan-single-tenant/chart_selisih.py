@@ -38,7 +38,7 @@ STYLE = {
 LABEL = {
     "berbeda": "Berbeda · rentang terpisah",
     "kecenderungan": "Kecenderungan · rentang beririsan, p < 0,05",
-    "setara": "Setara · rentang beririsan, p ≥ 0,05",
+    "setara": "Tidak terbukti berbeda · rentang beririsan, p ≥ 0,05",
 }
 
 

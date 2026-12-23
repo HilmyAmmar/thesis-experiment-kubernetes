@@ -51,3 +51,24 @@ def jain(xs):
     if not xs or sum(x * x for x in xs) == 0:
         return float("nan")
     return sum(xs) ** 2 / (len(xs) * sum(x * x for x in xs))
+
+
+def benjamini_hochberg(pvals, q=0.05):
+    m = len(pvals)
+    if m == 0:
+        return [], []
+    order = sorted(range(m), key=lambda i: pvals[i])
+    q_vals = [1.0] * m
+    running_min = 1.0
+    max_k = -1
+    for rank_idx in range(m - 1, -1, -1):
+        orig_i = order[rank_idx]
+        rank = rank_idx + 1
+        running_min = min(running_min, pvals[orig_i] * m / rank)
+        q_vals[orig_i] = min(1.0, running_min)
+        if max_k < 0 and pvals[orig_i] * m <= rank * q + 1e-15:
+            max_k = rank_idx
+    rejected = [False] * m
+    for rank_idx in range(max_k + 1):
+        rejected[order[rank_idx]] = True
+    return rejected, q_vals

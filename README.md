@@ -164,6 +164,7 @@ python analysis/s4-interferensi/analyze.py --data s4-interferensi-gcp
 python analysis/s4-interferensi/stats.py --data s4-interferensi-gcp
 python analysis/s5-bandwidth-fairness/analyze.py --data s5-bandwidth-fairness-gcp
 python analysis/s5-bandwidth-fairness/stats.py --data s5-bandwidth-fairness-gcp
+python analysis/common/sensitivitas_fdr.py
 ```
 
 Tabel ringkasan dan hasil uji statistik ditulis ke `results/processed/<data>/`. Di Windows, jalankan dengan `PYTHONUTF8=1`.
@@ -174,6 +175,8 @@ Setiap metrik diringkas dengan median dan rentang min-maks dari 20 putaran per C
 
 - **Berbeda**: rentang kedua CNI tidak beririsan.
 - **Kecenderungan**: rentang beririsan, tetapi uji Mann-Whitney U dua sisi memberi p < 0,05.
-- **Setara**: selain kedua kategori di atas.
+- **Tidak terbukti berbeda**: rentang beririsan dan p ≥ 0,05 (tidak cukup bukti untuk menolak H0).
 
-Konsistensi arah diperiksa pada median setiap instalasi (#1 sampai #4).
+Konsistensi arah diperiksa pada median setiap instalasi (#1 sampai #4), dan ketahanan kategori kecenderungan terhadap perbandingan berganda diperiksa melalui uji sensitivitas prosedur Benjamini-Hochberg (FDR q* = 0,05).
+
+Berkas keluaran masih memakai label lama. Pada S1, kolom `putusan` hanya mencerminkan rentang: `calico` atau `cilium` berarti berbeda, sedangkan `setara` berarti rentang beririsan, yang dipisah menjadi kecenderungan atau tidak terbukti berbeda berdasarkan kolom `mw_p`. Pada S3 sampai S5, kolom `verdict` memakai `Calico` atau `Cilium` untuk berbeda, `tendency: <CNI>` untuk kecenderungan, dan `equivalent` untuk tidak terbukti berbeda.
